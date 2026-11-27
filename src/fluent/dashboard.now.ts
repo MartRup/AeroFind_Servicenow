@@ -25,65 +25,65 @@ UiPage({
     description: 'AeroFind – Airport Lost Property Operations Dashboard',
     html: `<?xml version="1.0" encoding="utf-8" ?>
 <j:jelly trim="false" xmlns:j="jelly:core" xmlns:g="glide">
-<g:evaluate var="jvar_total_found" jelly="true"><![CDATA[
+<g:evaluate var="jvar_total_found" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_found_item');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_available" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_available" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_found_item');
     ga.addQuery('item_status','available');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_total_claims" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_total_claims" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_lost_claim');
     ga.addQuery('claim_status','!=','cancelled');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_pending_claims" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_pending_claims" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_lost_claim');
     ga.addQuery('claim_status','NOT IN','completed,cancelled');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_potential_matches" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_potential_matches" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_match_record');
     ga.addQuery('review_status','pending');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_pending_verify" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_pending_verify" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_lost_claim');
     ga.addQuery('claim_status','under_verification');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_pending_approval" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_pending_approval" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_release_request');
     ga.addQuery('release_status','awaiting_approval');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_returned" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_returned" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_found_item');
     ga.addQuery('item_status','released');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_pending_handovers" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_pending_handovers" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_shift_handover');
     ga.addQuery('handover_status','pending');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
-<g:evaluate var="jvar_completed_claims" jelly="true"><![CDATA[
+</g:evaluate>
+<g:evaluate var="jvar_completed_claims" jelly="true">
     var ga=new GlideAggregate('x_2317378_aerofind_lost_claim');
     ga.addQuery('claim_status','completed');
     ga.addAggregate('COUNT');ga.query();
     ga.next()?ga.getAggregate('COUNT'):'0';
-]]></g:evaluate>
+</g:evaluate>
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -118,7 +118,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
 .table-list{width:100%;border-collapse:collapse;font-size:13px}
 .table-list th{text-align:left;color:#64748B;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-bottom:1px solid #E2E8F0}
 .table-list td{padding:10px 12px;border-bottom:1px solid #F8FAFC}
-.table-list tr:last-child td{border-bottom:none}
+.empty-state{text-align:center;color:#64748B}.table-list tr:last-child td{border-bottom:none}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700}
 .badge-green{background:#DCFCE7;color:#15803D}
 .badge-amber{background:#FEF9C3;color:#A16207}
@@ -193,11 +193,14 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
     </div>
     <div class="kpi accent-green">
       <div class="kpi-value">
-        <g:evaluate var="jvar_rate" jelly="true"><![CDATA[
+        <g:evaluate var="jvar_rate" jelly="true">
           var completed = parseInt(jelly.jvar_completed_claims) || 0;
           var total     = parseInt(jelly.jvar_total_claims)     || 0;
           total > 0 ? Math.round((completed/total)*100) + '%' : 'N/A';
-        ]]></g:evaluate>
+        </g:evaluate>
+        <g:evaluate var="jvar_rate_width" jelly="true">
+          String(jelly.jvar_rate) === 'N/A' ? '0%' : jelly.jvar_rate;
+        </g:evaluate>
         \${jvar_rate}
       </div>
       <div class="kpi-label">Recovery Rate</div>
@@ -233,7 +236,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
       \${jvar_completed_claims} completed out of \${jvar_total_claims} total claims
     </div>
     <div class="recovery-bar">
-      <div class="recovery-fill" style="width:\${jvar_rate === 'N/A' ? '0%' : jvar_rate}"></div>
+      <div class="recovery-fill" style="width:\${jvar_rate_width}"></div>
     </div>
   </div>
 
@@ -248,27 +251,31 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </tr>
         </thead>
         <tbody>
-          <g:evaluate var="jvar_match_rows" jelly="true"><![CDATA[
-            var sb = '';
+          <g:evaluate var="jvar_match_rows" object="true">
             var gr = new GlideRecordSecure('x_2317378_aerofind_match_record');
-            gr.addQuery('review_status','pending');
+            gr.addQuery('review_status', 'pending');
             gr.orderByDesc('similarity_score');
             gr.setLimit(8);
             gr.query();
-            while(gr.next()){
-                var score = parseInt(gr.getValue('similarity_score') || 0);
-                var cls   = score >= 80 ? 'badge-green' : score >= 60 ? 'badge-amber' : 'badge-gray';
-                sb += '<tr>';
-                sb += '<td><a href="x_2317378_aerofind_match_record.do?sys_id=' + gr.getUniqueValue() + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('number') || '')) + '</a></td>';
-                sb += '<td><span class="badge ' + cls + '">' + score + '</span></td>';
-                sb += '<td>' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('lost_claim') || '')) + '</td>';
-                sb += '<td><span class="badge badge-amber">Pending</span></td>';
-                sb += '</tr>';
-            }
-            if(!sb){ sb='<tr><td colspan="4" style="color:#94A3B8;text-align:center;padding:20px">No pending matches</td></tr>'; }
-            sb;
-          ]]></g:evaluate>
-          <j:noEscape>\${jvar_match_rows}</j:noEscape>
+            gr;
+          </g:evaluate>
+          <j:if test="\${!jvar_match_rows.hasNext()}">
+            <tr><td colspan="4" class="empty-state">No pending matches</td></tr>
+          </j:if>
+          <j:while test="\${jvar_match_rows.next()}">
+            <tr>
+              <td><a href="x_2317378_aerofind_match_record.do?sys_id=\${jvar_match_rows.getUniqueValue()}">\${HTML:jvar_match_rows.getDisplayValue('number')}</a></td>
+              <td>
+                <g:evaluate var="jvar_score_badge" jelly="true">
+                  var score = Number(jelly.jvar_match_rows.getValue('similarity_score'));
+                  score >= 80 ? 'badge-green' : score >= 60 ? 'badge-amber' : 'badge-gray';
+                </g:evaluate>
+                <span class="badge \${jvar_score_badge}">\${HTML:jvar_match_rows.getValue('similarity_score')}</span>
+              </td>
+              <td>\${HTML:jvar_match_rows.getDisplayValue('lost_claim')}</td>
+              <td><span class="badge badge-amber">\${HTML:jvar_match_rows.getDisplayValue('review_status')}</span></td>
+            </tr>
+          </j:while>
         </tbody>
       </table>
     </div>
@@ -282,31 +289,24 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </tr>
         </thead>
         <tbody>
-          <g:evaluate var="jvar_claim_rows" jelly="true"><![CDATA[
-            var sb = '';
+          <g:evaluate var="jvar_claim_rows" object="true">
             var gr = new GlideRecordSecure('x_2317378_aerofind_lost_claim');
-            gr.addQuery('claim_status','NOT IN','completed,cancelled');
+            gr.addQuery('claim_status', 'NOT IN', 'completed,cancelled');
             gr.orderByDesc('sys_created_on');
             gr.setLimit(8);
             gr.query();
-            var statusClass = {
-                submitted:'badge-blue',searching:'badge-blue',match_found:'badge-cyan',
-                under_verification:'badge-amber',awaiting_approval:'badge-amber',
-                approved:'badge-green',rejected:'badge-red',completed:'badge-green',cancelled:'badge-gray'
-            };
-            while(gr.next()){
-                var st = gr.getValue('claim_status') || 'submitted';
-                var bc = statusClass[st] || 'badge-gray';
-                sb += '<tr>';
-                sb += '<td><a href="x_2317378_aerofind_lost_claim.do?sys_id=' + gr.getUniqueValue() + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('number') || '')) + '</a></td>';
-                sb += '<td>' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('item_name') || '')) + '</td>';
-                sb += '<td><span class="badge ' + bc + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('claim_status') || '')) + '</span></td>';
-                sb += '</tr>';
-            }
-            if(!sb){ sb='<tr><td colspan="3" style="color:#94A3B8;text-align:center;padding:20px">No pending claims</td></tr>'; }
-            sb;
-          ]]></g:evaluate>
-          <j:noEscape>\${jvar_claim_rows}</j:noEscape>
+            gr;
+          </g:evaluate>
+          <j:if test="\${!jvar_claim_rows.hasNext()}">
+            <tr><td colspan="3" class="empty-state">No pending claims</td></tr>
+          </j:if>
+          <j:while test="\${jvar_claim_rows.next()}">
+            <tr>
+              <td><a href="x_2317378_aerofind_lost_claim.do?sys_id=\${jvar_claim_rows.getUniqueValue()}">\${HTML:jvar_claim_rows.getDisplayValue('number')}</a></td>
+              <td>\${HTML:jvar_claim_rows.getDisplayValue('item_name')}</td>
+              <td><span class="badge badge-blue">\${HTML:jvar_claim_rows.getDisplayValue('claim_status')}</span></td>
+            </tr>
+          </j:while>
         </tbody>
       </table>
     </div>
@@ -320,25 +320,24 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           <tr><th>Release #</th><th>Item</th><th>Verification</th></tr>
         </thead>
         <tbody>
-          <g:evaluate var="jvar_release_rows" jelly="true"><![CDATA[
-            var sb = '';
+          <g:evaluate var="jvar_release_rows" object="true">
             var gr = new GlideRecordSecure('x_2317378_aerofind_release_request');
-            gr.addQuery('release_status','awaiting_approval');
+            gr.addQuery('release_status', 'awaiting_approval');
             gr.orderByDesc('sys_created_on');
             gr.setLimit(6);
             gr.query();
-            while(gr.next()){
-                var verified = gr.getValue('ownership_verified') === 'true' ? '✅ Yes' : '❌ No';
-                sb += '<tr>';
-                sb += '<td><a href="x_2317378_aerofind_release_request.do?sys_id=' + gr.getUniqueValue() + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('number') || '')) + '</a></td>';
-                sb += '<td>' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('found_item') || '')) + '</td>';
-                sb += '<td>' + verified + '</td>';
-                sb += '</tr>';
-            }
-            if(!sb){ sb='<tr><td colspan="3" style="color:#94A3B8;text-align:center;padding:20px">No pending approvals</td></tr>'; }
-            sb;
-          ]]></g:evaluate>
-          <j:noEscape>\${jvar_release_rows}</j:noEscape>
+            gr;
+          </g:evaluate>
+          <j:if test="\${!jvar_release_rows.hasNext()}">
+            <tr><td colspan="3" class="empty-state">No pending approvals</td></tr>
+          </j:if>
+          <j:while test="\${jvar_release_rows.next()}">
+            <tr>
+              <td><a href="x_2317378_aerofind_release_request.do?sys_id=\${jvar_release_rows.getUniqueValue()}">\${HTML:jvar_release_rows.getDisplayValue('number')}</a></td>
+              <td>\${HTML:jvar_release_rows.getDisplayValue('found_item')}</td>
+              <td>\${HTML:jvar_release_rows.getDisplayValue('ownership_verified')}</td>
+            </tr>
+          </j:while>
         </tbody>
       </table>
     </div>
@@ -350,27 +349,24 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           <tr><th>Handover #</th><th>To</th><th>Priority</th></tr>
         </thead>
         <tbody>
-          <g:evaluate var="jvar_handover_rows" jelly="true"><![CDATA[
-            var sb = '';
+          <g:evaluate var="jvar_handover_rows" object="true">
             var gr = new GlideRecordSecure('x_2317378_aerofind_shift_handover');
-            gr.addQuery('handover_status','pending');
+            gr.addQuery('handover_status', 'pending');
             gr.orderByDesc('shift_date');
             gr.setLimit(6);
             gr.query();
-            var prioClass = {low:'badge-gray',medium:'badge-blue',high:'badge-amber',critical:'badge-red'};
-            while(gr.next()){
-                var prio = gr.getValue('priority') || 'medium';
-                var bc   = prioClass[prio] || 'badge-blue';
-                sb += '<tr>';
-                sb += '<td><a href="x_2317378_aerofind_shift_handover.do?sys_id=' + gr.getUniqueValue() + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('number') || '')) + '</a></td>';
-                sb += '<td>' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('incoming_staff') || '')) + '</td>';
-                sb += '<td><span class="badge ' + bc + '">' + GlideStringUtil.escapeHTML(String(gr.getDisplayValue('priority') || '')) + '</span></td>';
-                sb += '</tr>';
-            }
-            if(!sb){ sb='<tr><td colspan="3" style="color:#94A3B8;text-align:center;padding:20px">No pending handovers</td></tr>'; }
-            sb;
-          ]]></g:evaluate>
-          <j:noEscape>\${jvar_handover_rows}</j:noEscape>
+            gr;
+          </g:evaluate>
+          <j:if test="\${!jvar_handover_rows.hasNext()}">
+            <tr><td colspan="3" class="empty-state">No pending handovers</td></tr>
+          </j:if>
+          <j:while test="\${jvar_handover_rows.next()}">
+            <tr>
+              <td><a href="x_2317378_aerofind_shift_handover.do?sys_id=\${jvar_handover_rows.getUniqueValue()}">\${HTML:jvar_handover_rows.getDisplayValue('number')}</a></td>
+              <td>\${HTML:jvar_handover_rows.getDisplayValue('incoming_staff')}</td>
+              <td><span class="badge badge-blue">\${HTML:jvar_handover_rows.getDisplayValue('priority')}</span></td>
+            </tr>
+          </j:while>
         </tbody>
       </table>
     </div>
