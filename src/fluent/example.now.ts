@@ -106,18 +106,84 @@ UiPage({
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AeroFind | Lost Property Desk</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#172e36;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:40px 24px 64px}header{background:#102e37;color:#fff;border-radius:22px;padding:clamp(28px,7vw,70px);border-bottom:6px solid #78dfb5}header p:first-child{color:#a5f2d0;font-size:18px;font-weight:700;margin:0}h1{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}header p:last-child{color:#d3e8e8;max-width:49ch;line-height:1.6;margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}.card{background:#fff;border:1px solid #cddcdc;border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}.card h2{margin:0;font-size:21px}.card p{color:#425a61;line-height:1.5;flex:1}.card a{display:inline-block;background:#156047;color:#fff;border-radius:8px;padding:11px 16px;text-decoration:none;font-weight:700}.card a:hover{background:#0b4633}a:focus-visible{outline:3px solid #0d625a;outline-offset:4px}.hint{margin:26px 0 0;color:#425a61;line-height:1.6}
+:root {
+  color-scheme: light;
+  --ink: #122339;
+  --muted: #506278;
+  --navy: #0f172a;
+  --surface: #ffffff;
+  --canvas: #f8fafc;
+  --line: #cfdae6;
+  --action: #0369a1;
+  --action-hover: #075985;
+  --wash: #ecf6fc;
+  --focus: #0369a1;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+::selection { background: #c8e9fb; color: var(--navy); }
+a { color: var(--action-hover); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 1; top: .75rem; left: .75rem; padding: .625rem 1rem; background: var(--surface); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.frame { max-width: 79rem; margin: 0 auto; padding-inline: 1rem; }
+.masthead { background: var(--navy); color: #fff; }
+.masthead .frame { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; font-size: 1.25rem; font-weight: 740; letter-spacing: -.025em; text-decoration: none; }
+.brand:focus-visible { outline-color: #7dd3fc; }
+.page-heading { margin: 0; font-size: 2rem; line-height: 1.12; letter-spacing: -.035em; }
+.subtitle { margin: .6rem 0 0; max-width: 63ch; color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.button:hover { border-color: var(--action); background: var(--wash); }
+.button-primary { color: #fff; background: var(--action); border-color: var(--action); }
+.button-primary:hover { color: #fff; background: var(--action-hover); }
+@media (min-width: 48rem) {
+  .frame { padding-inline: 2rem; }
+  .page-heading { font-size: 2.5rem; }
+}
+
+.desk { padding-block: 2rem 3rem; }
+.desk-intro { padding-bottom: 1.25rem; border-bottom: 2px solid var(--navy); }
+.desk-actions { list-style: none; margin: 0; padding: 0; }
+.desk-action { display: grid; gap: .7rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.desk-action h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+.desk-action p { margin: .35rem 0 0; color: var(--muted); }
+.desk-action .button { justify-self: start; }
+.match-note { margin: 1.4rem 0 0; max-width: 70ch; color: var(--muted); font-size: .9rem; }
+@media (min-width: 48rem) {
+  .desk { padding-block: 2.5rem 4rem; }
+  .desk-intro, .desk-actions { max-width: 64rem; }
+  .desk-action { grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; padding-block: 1.1rem; }
+}
 </style>
 </head>
-<body><main>
-<header><p>AeroFind</p><h1>Lost Property Desk</h1><p>Log reports, track items in custody and review possible matches before arranging a return.</p></header>
-<div class="grid">
-<section class="card"><h2>Lost reports</h2><p>Log the passenger’s description and where they last saw the item.</p><a href="/x_2317378_aerofind_property.do?sys_id=-1&amp;sysparm_query=report_type%3Dlost">Log lost report</a></section>
-<section class="card"><h2>Found items</h2><p>Record where an item was picked up and where it is stored.</p><a href="/x_2317378_aerofind_property.do?sys_id=-1&amp;sysparm_query=report_type%3Dfound">Log found item</a></section>
-<section class="card"><h2>Review queue</h2><p>Open a report to find possible matches and record the handoff.</p><a href="/x_2317378_aerofind_property_list.do?sysparm_query=statusINopen%2Creview">Open review queue</a></section>
-</div>
-<p class="hint">Match suggestions use the same category and terminal and dates up to three days apart. Confirm identifying details before releasing property.</p>
-</main></body>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="frame"><a class="brand" href="/x_2317378_aerofind_desk.do">AeroFind</a></div>
+</header>
+<main id="main-content" class="frame desk" tabindex="-1">
+  <header class="desk-intro">
+    <h1 class="page-heading">Lost Property Desk</h1>
+    <p class="subtitle">Log reports, track items in custody, and review possible matches before arranging a return.</p>
+  </header>
+  <ul class="desk-actions">
+    <li class="desk-action">
+      <div><h2>Lost reports</h2><p>Log the passenger’s description and where they last saw the item.</p></div>
+      <a class="button button-primary" href="/x_2317378_aerofind_property.do?sys_id=-1&amp;sysparm_query=report_type%3Dlost">Log lost report</a>
+    </li>
+    <li class="desk-action">
+      <div><h2>Found items</h2><p>Record where an item was picked up and where it is stored.</p></div>
+      <a class="button" href="/x_2317378_aerofind_property.do?sys_id=-1&amp;sysparm_query=report_type%3Dfound">Log found item</a>
+    </li>
+    <li class="desk-action">
+      <div><h2>Review queue</h2><p>Open a report to find possible matches and record the handoff.</p></div>
+      <a class="button" href="/x_2317378_aerofind_property_list.do?sysparm_query=statusINopen%2Creview">Open review queue</a>
+    </li>
+  </ul>
+  <p class="match-note">Match suggestions use the same category and terminal and dates up to three days apart. Confirm identifying details before releasing property.</p>
+</main>
+</body>
 </html>
 </j:jelly>`,
 })

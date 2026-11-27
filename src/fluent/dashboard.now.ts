@@ -89,165 +89,170 @@ UiPage({
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>AeroFind | Operations Dashboard</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#F8FAFC;color:#0F172A;font-family:system-ui,sans-serif;font-size:15px}
-.nav{background:#0F172A;color:#fff;padding:0 24px;display:flex;align-items:center;gap:32px;height:56px}
-.nav-brand{font-size:20px;font-weight:800;color:#06B6D4;letter-spacing:-.03em}
-.nav a{color:#94A3B8;text-decoration:none;font-size:14px;font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
-.nav a:hover,.nav a.active{color:#fff;border-bottom-color:#0284C7}
-main{max-width:1300px;margin:0 auto;padding:32px 24px 64px}
-h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
-.subtitle{color:#64748B;margin-bottom:28px;font-size:14px}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:36px}
-.kpi{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px 24px;position:relative;overflow:hidden}
-.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent,#0284C7)}
-.kpi-value{font-size:36px;font-weight:800;line-height:1;margin-bottom:4px;color:var(--accent,#0284C7)}
-.kpi-label{color:#64748B;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.kpi-link{position:absolute;top:16px;right:16px;color:#94A3B8;text-decoration:none;font-size:12px}
-.kpi-link:hover{color:#0284C7}
-.accent-green{--accent:#16A34A}.accent-amber{--accent:#F59E0B}.accent-red{--accent:#DC2626}
-.accent-sky{--accent:#0284C7}.accent-cyan{--accent:#06B6D4}.accent-navy{--accent:#1E40AF}
-.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
-@media(max-width:768px){.section-grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px}
-.card h2{font-size:16px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #F1F5F9}
-.nav-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:36px}
-.nav-btn{display:flex;align-items:center;gap:10px;background:#0F172A;color:#fff;border-radius:12px;padding:14px 18px;text-decoration:none;font-weight:600;font-size:13px;transition:background .2s}
-.nav-btn:hover{background:#0284C7}
-.nav-btn .icon{font-size:20px}
-.table-list{width:100%;border-collapse:collapse;font-size:13px}
-.table-list th{text-align:left;color:#64748B;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-bottom:1px solid #E2E8F0}
-.table-list td{padding:10px 12px;border-bottom:1px solid #F8FAFC}
-.empty-state{text-align:center;color:#64748B}.table-list tr:last-child td{border-bottom:none}
-.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700}
-.badge-green{background:#DCFCE7;color:#15803D}
-.badge-amber{background:#FEF9C3;color:#A16207}
-.badge-red{background:#FEE2E2;color:#B91C1C}
-.badge-blue{background:#DBEAFE;color:#1D4ED8}
-.badge-gray{background:#F1F5F9;color:#475569}
-.recovery-bar{background:#E2E8F0;border-radius:999px;height:12px;margin-top:8px;overflow:hidden}
-.recovery-fill{height:100%;background:linear-gradient(90deg,#0284C7,#06B6D4);border-radius:999px;transition:width .6s}
+:root {
+  color-scheme: light;
+  --ink: #122339;
+  --muted: #506278;
+  --navy: #0f172a;
+  --surface: #ffffff;
+  --canvas: #f8fafc;
+  --line: #cfdae6;
+  --action: #0369a1;
+  --action-hover: #075985;
+  --wash: #ecf6fc;
+  --focus: #0369a1;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 1rem/1.5 system-ui, -apple-system, sans-serif; }
+::selection { background: #c8e9fb; color: var(--navy); }
+a { color: var(--action-hover); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 1; top: .75rem; left: .75rem; padding: .625rem 1rem; background: var(--surface); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.frame { max-width: 79rem; margin: 0 auto; padding-inline: 1rem; }
+.masthead { background: var(--navy); color: #fff; }
+.masthead .frame { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
+.brand { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; font-size: 1.25rem; font-weight: 740; letter-spacing: -.025em; text-decoration: none; }
+.brand:focus-visible { outline-color: #7dd3fc; }
+.page-heading { margin: 0; font-size: 2rem; line-height: 1.12; letter-spacing: -.035em; }
+.subtitle { margin: .6rem 0 0; max-width: 63ch; color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.button:hover { border-color: var(--action); background: var(--wash); }
+.button-primary { color: #fff; background: var(--action); border-color: var(--action); }
+.button-primary:hover { color: #fff; background: var(--action-hover); }
+@media (min-width: 48rem) {
+  .frame { padding-inline: 2rem; }
+  .page-heading { font-size: 2.5rem; }
+}
+
+.section-nav { background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .55rem; }
+.nav-links a { display: flex; align-items: center; min-height: 2.75rem; padding: .3rem .25rem; border-bottom: 2px solid transparent; color: var(--muted); font-size: .85rem; font-weight: 650; text-decoration: none; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--action-hover); border-color: var(--action); }
+.dashboard { padding-block: 1.5rem 3rem; }
+.dashboard-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.work-summary { margin-bottom: 1.5rem; padding: .95rem; background: var(--wash); border: 1px solid #c8e0ef; border-radius: .75rem; }
+h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; letter-spacing: -.015em; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .75rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.summary-link { display: flex; flex-direction: column; justify-content: center; min-height: 3.5rem; padding: .35rem .35rem; border-radius: .35rem; color: var(--ink); text-decoration: none; }
+.summary-link:hover { background: #dceef8; }
+.metric-value { font-size: 1.55rem; line-height: 1.12; font-weight: 750; font-variant-numeric: tabular-nums; }
+.metric-label { margin-top: .18rem; color: var(--muted); font-size: .84rem; font-weight: 620; }
+.section-grid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.queue { min-width: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.queue-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem .7rem; padding: .6rem .85rem .45rem; }
+.queue-heading > a, .utility a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .85rem; font-weight: 650; }
+.table-list { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .86rem; }
+.table-list th, .table-list td { padding: .55rem .5rem; text-align: left; overflow-wrap: anywhere; }
+.table-list th:first-child, .table-list td:first-child { padding-left: .85rem; }
+.table-list th:last-child, .table-list td:last-child { padding-right: .85rem; }
+.table-list th { background: #f1f5f9; color: #3d526a; font-size: .78rem; font-weight: 700; }
+.table-list td { border-top: 1px solid #e6edf4; vertical-align: middle; }
+.table-list td > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.table-list .empty-state { text-align: left; color: var(--muted); padding-block: 1rem; }
+.badge { display: inline-block; border-radius: .3rem; padding: .12rem .35rem; font-size: .8rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-amber { background: #fef3c7; color: #854d0e; }
+.badge-blue { background: #e0f0fc; color: #075985; }
+.badge-gray { background: #f1f5f9; color: #475569; }
+.overview { padding: 1rem 0 0; border-top: 1px solid var(--line); margin-top: 1.65rem; }
+.overview-layout { display: grid; gap: 1rem; align-items: start; }
+.overview .summary-link:hover { background: #eaf2f8; }
+.recovery { margin: .55rem 0 0; padding: .7rem .85rem .85rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.recovery-title { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-weight: 680; }
+.recovery p { margin: .25rem 0 .55rem; color: var(--muted); font-size: .85rem; }
+.recovery-bar { height: .5rem; border-radius: .5rem; overflow: hidden; background: #dae6ef; }
+.recovery-fill { height: 100%; background: var(--action); }
+.utility { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .5rem; }
+@media (min-width: 43rem) {
+  .nav-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .nav-links a { padding-inline: .1rem; }
+  .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .work-summary .summary-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 62rem) {
+  .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview-layout { grid-template-columns: 3fr 2fr; }
+  .dashboard { padding-top: 2rem; }
+}
 </style>
 </head>
 <body>
-<nav class="nav">
-  <span class="nav-brand">✈ AeroFind</span>
-  <a href="x_2317378_aerofind_dashboard.do" class="active">Dashboard</a>
-  <a href="x_2317378_aerofind_found_item_list.do">Found Items</a>
-  <a href="x_2317378_aerofind_lost_claim_list.do">Lost Claims</a>
-  <a href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending">Match Queue</a>
-  <a href="x_2317378_aerofind_release_request_list.do">Release Requests</a>
-  <a href="x_2317378_aerofind_shift_handover_list.do">Handovers</a>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="masthead">
+  <div class="frame"><a class="brand" href="x_2317378_aerofind_dashboard.do">AeroFind</a></div>
+</header>
+<nav class="section-nav" aria-label="Operations">
+  <div class="frame nav-links">
+    <a href="x_2317378_aerofind_dashboard.do" aria-current="page">Dashboard</a>
+    <a href="x_2317378_aerofind_found_item_list.do">Found items</a>
+    <a href="x_2317378_aerofind_lost_claim_list.do">Lost claims</a>
+    <a href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending">Match queue</a>
+    <a href="x_2317378_aerofind_release_request_list.do">Release requests</a>
+    <a href="x_2317378_aerofind_shift_handover_list.do">Handovers</a>
+  </div>
 </nav>
 
-<main>
-  <h1>Operations Dashboard</h1>
-  <p class="subtitle">AeroFind – Intelligent Airport Lost-Property Operations · Real-time metrics</p>
+<main id="main-content" class="frame dashboard" tabindex="-1">
+  <header class="dashboard-intro">
+    <div>
+      <h1 class="page-heading">Operations Dashboard</h1>
+      <p class="subtitle">Review open claims, matches, and releases across the lost property desk.</p>
+    </div>
+    <div class="actions">
+      <a class="button button-primary" href="x_2317378_aerofind_found_item.do?sys_id=-1">Register found item</a>
+      <a class="button" href="x_2317378_aerofind_lost_claim.do?sys_id=-1">New lost claim</a>
+    </div>
+  </header>
 
-  <!-- KPI Cards -->
-  <div class="kpi-grid">
-    <div class="kpi accent-sky">
-      <div class="kpi-value">\${jvar_total_found}</div>
-      <div class="kpi-label">Total Found Items</div>
-      <a class="kpi-link" href="x_2317378_aerofind_found_item_list.do">View →</a>
-    </div>
-    <div class="kpi accent-green">
-      <div class="kpi-value">\${jvar_available}</div>
-      <div class="kpi-label">Available Items</div>
-      <a class="kpi-link" href="x_2317378_aerofind_found_item_list.do?sysparm_query=item_status%3Davailable">View →</a>
-    </div>
-    <div class="kpi accent-navy">
-      <div class="kpi-value">\${jvar_total_claims}</div>
-      <div class="kpi-label">Total Lost Claims</div>
-      <a class="kpi-link" href="x_2317378_aerofind_lost_claim_list.do">View →</a>
-    </div>
-    <div class="kpi accent-amber">
-      <div class="kpi-value">\${jvar_pending_claims}</div>
-      <div class="kpi-label">Pending Claims</div>
-      <a class="kpi-link" href="x_2317378_aerofind_lost_claim_list.do?sysparm_query=claim_statusNOT%20IN%20completed%2Ccancelled">View →</a>
-    </div>
-    <div class="kpi accent-cyan">
-      <div class="kpi-value">\${jvar_potential_matches}</div>
-      <div class="kpi-label">Potential Matches</div>
-      <a class="kpi-link" href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending">Review →</a>
-    </div>
-    <div class="kpi accent-amber">
-      <div class="kpi-value">\${jvar_pending_verify}</div>
-      <div class="kpi-label">Pending Verification</div>
-      <a class="kpi-link" href="x_2317378_aerofind_lost_claim_list.do?sysparm_query=claim_status%3Dunder_verification">View →</a>
-    </div>
-    <div class="kpi accent-red">
-      <div class="kpi-value">\${jvar_pending_approval}</div>
-      <div class="kpi-label">Pending Approvals</div>
-      <a class="kpi-link" href="x_2317378_aerofind_release_request_list.do?sysparm_query=release_status%3Dawaiting_approval">Review →</a>
-    </div>
-    <div class="kpi accent-green">
-      <div class="kpi-value">\${jvar_returned}</div>
-      <div class="kpi-label">Items Returned</div>
-      <a class="kpi-link" href="x_2317378_aerofind_found_item_list.do?sysparm_query=item_status%3Dreleased">View →</a>
-    </div>
-    <div class="kpi accent-sky">
-      <div class="kpi-value">\${jvar_pending_handovers}</div>
-      <div class="kpi-label">Pending Handovers</div>
-      <a class="kpi-link" href="x_2317378_aerofind_shift_handover_list.do?sysparm_query=handover_status%3Dpending">View →</a>
-    </div>
-    <div class="kpi accent-green">
-      <div class="kpi-value">
-        <g:evaluate var="jvar_rate" jelly="true">
-          var completed = parseInt(jelly.jvar_completed_claims) || 0;
-          var total     = parseInt(jelly.jvar_total_claims)     || 0;
-          total > 0 ? Math.round((completed/total)*100) + '%' : 'N/A';
-        </g:evaluate>
-        <g:evaluate var="jvar_rate_width" jelly="true">
-          String(jelly.jvar_rate) === 'N/A' ? '0%' : jelly.jvar_rate;
-        </g:evaluate>
-        \${jvar_rate}
-      </div>
-      <div class="kpi-label">Recovery Rate</div>
-    </div>
-  </div>
+  <section class="work-summary" aria-labelledby="attention-heading">
+    <h2 id="attention-heading">Needs attention</h2>
+    <ul class="summary-grid">
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_lost_claim_list.do?sysparm_query=claim_statusNOT%20INcompleted%2Ccancelled">
+          <span class="metric-value">\${jvar_pending_claims}</span>
+          <span class="metric-label">Pending claims</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending">
+          <span class="metric-value">\${jvar_potential_matches}</span>
+          <span class="metric-label">Potential matches</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_lost_claim_list.do?sysparm_query=claim_status%3Dunder_verification">
+          <span class="metric-value">\${jvar_pending_verify}</span>
+          <span class="metric-label">Pending verification</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_release_request_list.do?sysparm_query=release_status%3Dawaiting_approval">
+          <span class="metric-value">\${jvar_pending_approval}</span>
+          <span class="metric-label">Pending approvals</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_shift_handover_list.do?sysparm_query=handover_status%3Dpending">
+          <span class="metric-value">\${jvar_pending_handovers}</span>
+          <span class="metric-label">Pending handovers</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
-  <!-- Quick Action Navigation -->
-  <div class="nav-links-grid">
-    <a class="nav-btn" href="x_2317378_aerofind_found_item.do?sys_id=-1">
-      <span class="icon">📦</span> Register Found Item
-    </a>
-    <a class="nav-btn" href="x_2317378_aerofind_lost_claim.do?sys_id=-1">
-      <span class="icon">📋</span> New Lost Claim
-    </a>
-    <a class="nav-btn" href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending&amp;sysparm_orderby=similarity_score&amp;sysparm_orderbydesc=true">
-      <span class="icon">🔍</span> Review Match Queue
-    </a>
-    <a class="nav-btn" href="x_2317378_aerofind_release_request_list.do?sysparm_query=release_status%3Dawaiting_approval">
-      <span class="icon">✅</span> Pending Approvals
-    </a>
-    <a class="nav-btn" href="x_2317378_aerofind_shift_handover.do?sys_id=-1">
-      <span class="icon">🔄</span> Create Handover
-    </a>
-    <a class="nav-btn" href="x_2317378_aerofind_ai_log_list.do">
-      <span class="icon">🤖</span> AI Match Logs
-    </a>
-  </div>
-
-  <!-- Recovery Rate Progress -->
-  <div class="card" style="margin-bottom:24px">
-    <h2>Recovery Rate</h2>
-    <div style="font-size:13px;color:#64748B;margin-bottom:8px">
-      \${jvar_completed_claims} completed out of \${jvar_total_claims} total claims
-    </div>
-    <div class="recovery-bar">
-      <div class="recovery-fill" style="width:\${jvar_rate_width}"></div>
-    </div>
-  </div>
-
-  <!-- Recent Pending Items -->
+  <!-- Operational queues -->
   <div class="section-grid">
-    <div class="card">
-      <h2>🔍 Recent Pending Matches</h2>
-      <table class="table-list">
+    <section class="queue" aria-labelledby="queue-1">
+      <header class="queue-heading">
+        <h2 id="queue-1">Pending matches</h2>
+        <a href="x_2317378_aerofind_match_record_list.do?sysparm_query=review_status%3Dpending%5EORDERBYDESCsimilarity_score">Open match queue</a>
+      </header>
+      <table class="table-list" aria-labelledby="queue-1">
         <thead>
           <tr>
-            <th>Match #</th><th>Score</th><th>Claim</th><th>Status</th>
+            <th scope="col">Match #</th><th scope="col">Score</th><th scope="col">Claim</th><th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -278,14 +283,17 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </j:while>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>🕒 Recent Lost Claims</h2>
-      <table class="table-list">
+    <section class="queue" aria-labelledby="queue-2">
+      <header class="queue-heading">
+        <h2 id="queue-2">Recent lost claims</h2>
+        <a href="x_2317378_aerofind_lost_claim_list.do?sysparm_query=claim_statusNOT%20INcompleted%2Ccancelled">View open claims</a>
+      </header>
+      <table class="table-list" aria-labelledby="queue-2">
         <thead>
           <tr>
-            <th>Claim #</th><th>Item</th><th>Status</th>
+            <th scope="col">Claim #</th><th scope="col">Item</th><th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -309,15 +317,18 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </j:while>
         </tbody>
       </table>
-    </div>
+    </section>
   </div>
 
   <div class="section-grid">
-    <div class="card">
-      <h2>⏳ Pending Release Approvals</h2>
-      <table class="table-list">
+    <section class="queue" aria-labelledby="queue-3">
+      <header class="queue-heading">
+        <h2 id="queue-3">Release approvals</h2>
+        <a href="x_2317378_aerofind_release_request_list.do?sysparm_query=release_status%3Dawaiting_approval">View approvals</a>
+      </header>
+      <table class="table-list" aria-labelledby="queue-3">
         <thead>
-          <tr><th>Release #</th><th>Item</th><th>Verification</th></tr>
+          <tr><th scope="col">Release #</th><th scope="col">Item</th><th scope="col">Verification</th></tr>
         </thead>
         <tbody>
           <g:evaluate var="jvar_release_rows" object="true">
@@ -340,13 +351,16 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </j:while>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>🔄 Pending Shift Handovers</h2>
-      <table class="table-list">
+    <section class="queue" aria-labelledby="queue-4">
+      <header class="queue-heading">
+        <h2 id="queue-4">Shift handovers</h2>
+        <a href="x_2317378_aerofind_shift_handover_list.do?sysparm_query=handover_status%3Dpending">View pending handovers</a>
+      </header>
+      <table class="table-list" aria-labelledby="queue-4">
         <thead>
-          <tr><th>Handover #</th><th>To</th><th>Priority</th></tr>
+          <tr><th scope="col">Handover #</th><th scope="col">To</th><th scope="col">Priority</th></tr>
         </thead>
         <tbody>
           <g:evaluate var="jvar_handover_rows" object="true">
@@ -369,9 +383,61 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin-bottom:4px}
           </j:while>
         </tbody>
       </table>
-    </div>
+    </section>
   </div>
 
+
+  <section class="overview" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Recovery overview</h2>
+    <div class="overview-layout">
+      <ul class="summary-grid">
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_found_item_list.do">
+          <span class="metric-value">\${jvar_total_found}</span>
+          <span class="metric-label">Total found items</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_found_item_list.do?sysparm_query=item_status%3Davailable">
+          <span class="metric-value">\${jvar_available}</span>
+          <span class="metric-label">Available items</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_lost_claim_list.do">
+          <span class="metric-value">\${jvar_total_claims}</span>
+          <span class="metric-label">Total lost claims</span>
+        </a>
+      </li>
+      <li>
+        <a class="summary-link" href="x_2317378_aerofind_found_item_list.do?sysparm_query=item_status%3Dreleased">
+          <span class="metric-value">\${jvar_returned}</span>
+          <span class="metric-label">Items returned</span>
+        </a>
+      </li>
+      </ul>
+      <g:evaluate var="jvar_rate" jelly="true">
+        var completed = parseInt(jelly.jvar_completed_claims, 10) || 0;
+        var total = parseInt(jelly.jvar_total_claims, 10) || 0;
+        total > 0 ? Math.round(completed / total * 100) + '%' : 'N/A';
+      </g:evaluate>
+      <g:evaluate var="jvar_rate_width" jelly="true">
+        String(jelly.jvar_rate) === 'N/A' ? '0%' : jelly.jvar_rate;
+      </g:evaluate>
+      <div class="recovery">
+        <div class="recovery-title"><span>Recovery rate</span><span class="metric-value">\${jvar_rate}</span></div>
+        <p>\${jvar_completed_claims} completed out of \${jvar_total_claims} eligible claims</p>
+        <div class="recovery-bar" aria-hidden="true"><div class="recovery-fill" style="width:\${jvar_rate_width}"></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="utility">
+    <a href="x_2317378_aerofind_shift_handover.do?sys_id=-1">Create handover</a>
+    <g:evaluate var="jvar_can_view_ai_logs">gs.hasRole('x_2317378_aerofind.admin');</g:evaluate>
+    <j:if test="\${jvar_can_view_ai_logs}">
+      <a href="x_2317378_aerofind_ai_log_list.do">AI match logs</a>
+    </j:if>
+  </div>
 </main>
 </body>
 </html>
