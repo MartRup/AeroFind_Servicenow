@@ -1,5 +1,10 @@
 {
     "scope": "x_2317378_aerofind",
     "scopeId": "d3ee0e39837013101ef4e160ceaad37b",
-    "name": "AeroFind"
+    "name": "AeroFind",
+    "staticContent": {
+        "assets": {
+            "src/ui/*.client.js": { "publicPath": "x_2317378_aerofind" }
+        }
+    }
 }

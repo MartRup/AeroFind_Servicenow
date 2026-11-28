@@ -5592,6 +5592,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ux_lib_asset'
+                        id: 'e709cfe827dd45bd85383298abcecb1e'
+                        key: {
+                            name: 'x_2317378_aerofind/operations.client'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'e74d8292709c4c41ad179f371777ff7f'
                         key: {
