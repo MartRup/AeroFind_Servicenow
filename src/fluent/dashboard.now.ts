@@ -22,7 +22,6 @@ UiPage({
     direct: false,
     description: 'AeroFind lost property staff workspace',
     html: Now.include('../ui/operations.html'),
-    clientScript: Now.include('../ui/operations.client.js'),
 })
 
 ScriptInclude({
