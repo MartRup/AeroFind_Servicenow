@@ -15,40 +15,11 @@ UiAction({
     actionName: 'aerofind_accept_match',
     form: { showButton: true },
     showInsert: false, showUpdate: true,
-    condition: `current.getValue('review_status') === 'pending'`,
-    script: `(function acceptMatch() {
-    var mr = new GlideRecordSecure('x_2317378_aerofind_match_record');
-    if (!mr.get(current.getUniqueValue())) {
-        gs.addErrorMessage('Match record not found.');
-        action.setRedirectURL(current);
-        return;
-    }
-    if (mr.getValue('review_status') !== 'pending') {
-        gs.addErrorMessage('This match has already been reviewed.');
-        action.setRedirectURL(current);
-        return;
-    }
-    mr.setValue('review_status', 'accepted');
-    mr.setValue('reviewed_by',   gs.getUserID());
-    mr.setValue('review_date',   new GlideDateTime().getValue());
-    mr.update();
-
-    // Update lost claim to Under Verification
-    var lc = new GlideRecord('x_2317378_aerofind_lost_claim');
-    if (lc.get(mr.getValue('lost_claim'))) {
-        lc.setValue('claim_status', 'under_verification');
-        lc.update();
-    }
-    // Reserve the found item
-    var fi = new GlideRecord('x_2317378_aerofind_found_item');
-    if (fi.get(mr.getValue('found_item')) && fi.getValue('item_status') === 'available') {
-        fi.setValue('item_status', 'under_review');
-        fi.update();
-    }
-
-    gs.addInfoMessage('Match accepted. Proceed to ownership verification.');
-    action.setRedirectURL(mr);
-})();`,
+    condition: `['pending', 'info_requested'].indexOf(current.getValue('review_status')) !== -1`,
+    script: `var result = new x_2317378_aerofind.AeroFindMatchReview().decide(current.getUniqueValue(), 'accepted');
+    if (result.status === 200) { gs.addInfoMessage(result.message); }
+    else { gs.addErrorMessage(result.message); }
+    action.setRedirectURL(current);`,
 })
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -61,35 +32,11 @@ UiAction({
     actionName: 'aerofind_reject_match',
     form: { showButton: true },
     showInsert: false, showUpdate: true,
-    condition: `current.getValue('review_status') === 'pending'`,
-    script: `(function rejectMatch() {
-    var mr = new GlideRecordSecure('x_2317378_aerofind_match_record');
-    if (!mr.get(current.getUniqueValue())) {
-        gs.addErrorMessage('Match record not found.');
-        action.setRedirectURL(current);
-        return;
-    }
-    mr.setValue('review_status', 'rejected');
-    mr.setValue('reviewed_by',   gs.getUserID());
-    mr.setValue('review_date',   new GlideDateTime().getValue());
-    mr.update();
-
-    // Revert found item to available if no other accepted matches
-    var fi = new GlideRecord('x_2317378_aerofind_found_item');
-    if (fi.get(mr.getValue('found_item')) && fi.getValue('item_status') === 'under_review') {
-        var otherAccepted = new GlideRecord('x_2317378_aerofind_match_record');
-        otherAccepted.addQuery('found_item', fi.getUniqueValue());
-        otherAccepted.addQuery('review_status', 'accepted');
-        otherAccepted.query();
-        if (!otherAccepted.next()) {
-            fi.setValue('item_status', 'available');
-            fi.update();
-        }
-    }
-
-    gs.addInfoMessage('Match rejected.');
-    action.setRedirectURL(mr);
-})();`,
+    condition: `['pending', 'info_requested'].indexOf(current.getValue('review_status')) !== -1`,
+    script: `var result = new x_2317378_aerofind.AeroFindMatchReview().decide(current.getUniqueValue(), 'rejected');
+    if (result.status === 200) { gs.addInfoMessage(result.message); }
+    else { gs.addErrorMessage(result.message); }
+    action.setRedirectURL(current);`,
 })
 
 // ════════════════════════════════════════════════════════════════════════════

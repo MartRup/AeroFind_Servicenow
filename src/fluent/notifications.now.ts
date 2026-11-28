@@ -63,3 +63,21 @@ EmailNotification({
         messageText: 'Sign in to AeroFind to review and acknowledge your new shift handover.',
     },
 })
+
+EmailNotification({
+    $id: Now.ID['match_information_request_email'],
+    name: 'AeroFind match information requested',
+    table: 'x_2317378_aerofind_match_record',
+    triggerConditions: {
+        onRecordUpdate: true,
+        advancedCondition: "answer = current.getElement('review_status').changesTo('info_requested');",
+    },
+    recipientDetails: { recipientFields: ['lost_claim.passenger'], sendToCreator: true },
+    emailContent: {
+        subject: `AeroFind needs more information for claim \${lost_claim.number}`,
+        contentType: 'text/plain',
+        messageText: `AeroFind staff requested the information below. Sign in and use Additional Information on your lost-item claim to respond.
+
+\${information_request}`,
+    },
+})

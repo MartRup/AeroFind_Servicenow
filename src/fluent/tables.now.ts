@@ -219,12 +219,14 @@ export const x_2317378_aerofind_match_record = Table({
                 accepted:    { label: 'Accepted',    sequence: 20 },
                 rejected:    { label: 'Rejected',    sequence: 30 },
                 invalidated: { label: 'Invalidated', sequence: 40 },
+                info_requested: { label: 'Info Requested', sequence: 50 },
             },
         }),
 
         reviewed_by:   ReferenceColumn({ label: 'Reviewed By', referenceTable: 'sys_user' }),
         review_date:   DateTimeColumn({ label: 'Review Date' }),
         review_notes:  StringColumn({ label: 'Review Notes', maxLength: 4000 }),
+        information_request: StringColumn({ label: 'Passenger Information Request', maxLength: 1000 }),
     },
 })
 

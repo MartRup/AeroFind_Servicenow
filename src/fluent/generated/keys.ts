@@ -157,6 +157,10 @@ declare global {
                         table: 'sys_ui_action'
                         id: '6fe7d70e9cf646558afa496e97d60997'
                     }
+                    match_information_request_email: {
+                        table: 'sysevent_email_action'
+                        id: '9063a0aacf544361a244c18f4f0a9dc7'
+                    }
                     match_record_create: {
                         table: 'sys_security_acl'
                         id: '498aa89efaa349cbb8b99dedef4a2671'
@@ -172,6 +176,30 @@ declare global {
                     match_reject: {
                         table: 'sys_ui_action'
                         id: '4c2c58d11e07443981b79409434c03e8'
+                    }
+                    operations_api: {
+                        table: 'sys_ws_definition'
+                        id: '9ff4fd2d3742408f8f4e8cfc9eb0ad95'
+                    }
+                    operations_api_access: {
+                        table: 'sys_security_acl'
+                        id: 'ac93564ddfed4de9b12e39dcd6875860'
+                    }
+                    operations_data_route: {
+                        table: 'sys_ws_operation'
+                        id: 'a2890d49473a405290889d43e06f820d'
+                    }
+                    operations_read_service: {
+                        table: 'sys_script_include'
+                        id: '89ad6111ca2e498c8e18216d8ac09389'
+                    }
+                    operations_review_route: {
+                        table: 'sys_ws_operation'
+                        id: '9eea94547cce45a1aafdfe3aa05c76f2'
+                    }
+                    operations_review_service: {
+                        table: 'sys_script_include'
+                        id: '0df5da29c595455db8e7acbf10df8346'
                     }
                     package_json: {
                         table: 'sys_module'
@@ -272,6 +300,14 @@ declare global {
                     src_server_AeroFindMatcher_js: {
                         table: 'sys_module'
                         id: '5731369b5d5e41858ce591443d1fdc3d'
+                    }
+                    src_server_AeroFindMatchReview_js: {
+                        table: 'sys_module'
+                        id: 'd1b569833bcf46b3bbb4e2ff0d57af05'
+                    }
+                    src_server_AeroFindOperations_js: {
+                        table: 'sys_module'
+                        id: '0088581eba174f029d4a683886c08bcb'
                     }
                     'src_server_apply-release-status_js': {
                         table: 'sys_module'
@@ -417,6 +453,28 @@ declare global {
                             name: 'x_2317378_aerofind_ai_log'
                             element: 'ai_provider'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '07365ac32d9543519f21173f0545f06f'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'terminal'
+                            position: '9'
                         }
                     },
                     {
@@ -575,6 +633,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '0dab4e0fbcd34bb983b55a2eec2c8411'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'category'
+                            position: '3'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '0f060b1daabd41df8e9c6a25a3d2d3f4'
                         key: {
@@ -681,6 +761,19 @@ declare global {
                                 }
                             }
                             element: 'lost_claim'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '12f0e3a041894c74b985fb6d82af0d6a'
+                        key: {
+                            sys_security_acl: 'e13157e096a242838428b3a68e6a3a9a'
+                            sys_user_role: {
+                                id: 'e8acecbab4744c21aa9fef01f5d64f3b'
+                                key: {
+                                    name: 'x_2317378_aerofind.staff'
+                                }
+                            }
                         }
                     },
                     {
@@ -956,6 +1049,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '228923559a0e48cb887acd6abad35ad8'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'unique_features'
+                            position: '14'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '22cdef7269604812b893b675b8080e7c'
                         key: {
@@ -1097,6 +1212,19 @@ declare global {
                     },
                     {
                         table: 'sys_security_acl_role'
+                        id: '29fbad5535b74cd4a4066f7847a1cd0f'
+                        key: {
+                            sys_security_acl: 'ac93564ddfed4de9b12e39dcd6875860'
+                            sys_user_role: {
+                                id: 'e8acecbab4744c21aa9fef01f5d64f3b'
+                                key: {
+                                    name: 'x_2317378_aerofind.staff'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
                         id: '2a6f372dc45e41fa8e22d1344361f3b4'
                         deleted: true
                         key: {
@@ -1216,6 +1344,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '30cc40d5edfb4d37bb0f5dc4fc109a33'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'claim_status'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '3130a53fb1404cdb9fb000dacf0f1362'
                         key: {
@@ -1226,6 +1376,28 @@ declare global {
                                     name: 'x_2317378_aerofind.agent'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '314ec8df1a34440590fa29770067fe78'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'item_description'
+                            position: '13'
                         }
                     },
                     {
@@ -1322,6 +1494,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '37b00b0a2386407eb718923396621755'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '6'
+                        }
+                    },
+                    {
                         table: 'item_option_new'
                         id: '385985d2524f405f80ee1b5fe6ff5724'
                         key: {
@@ -1358,11 +1552,48 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '3bd3d508b38b4267b6f4a619c41c0d5a'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'gate_number'
+                            position: '10'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '3da72c774fa94126990130b9802a1b2d'
                         key: {
                             name: 'x_2317378_aerofind_match_record'
                             element: 'review_notes'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_section'
+                        id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                        key: {
+                            name: 'x_2317378_aerofind_lost_claim'
+                            caption: 'Staff tracking'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
                         }
                     },
                     {
@@ -1478,6 +1709,39 @@ declare global {
                         key: {
                             name: 'x_2317378_aerofind_shift_handover'
                             element: 'priority'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_form_section'
+                        id: '42bcf3e75cc848b89b21b05e528aadd6'
+                        key: {
+                            sys_ui_form: {
+                                id: '6e81867879624ab6b78d89a0e9798e6f'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
                         }
                     },
                     {
@@ -1753,6 +2017,28 @@ declare global {
                         key: {
                             name: 'x_2317378_aerofind_ai_log'
                             element: 'execution_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '4f74ce00f1334eecb72692fe5de5452e'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'lost_location'
+                            position: '8'
                         }
                     },
                     {
@@ -2074,6 +2360,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_section'
+                        id: '595f4480b7de457bb145cecafa60664b'
+                        key: {
+                            name: 'x_2317378_aerofind_lost_claim'
+                            caption: 'Claim details'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '596a3189893447c5876aed9db8763f66'
                         key: {
@@ -2082,6 +2383,28 @@ declare global {
                             value: 'other'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '59e11b9de57648d397e2cf0822596bc4'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
                         }
                     },
                     {
@@ -2165,6 +2488,17 @@ declare global {
                                     name: 'x_2317378_aerofind.admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '612ac58286b84453aad2f9b84897ed88'
+                        key: {
+                            name: 'x_2317378_aerofind_match_record'
+                            element: 'review_status'
+                            value: 'info_requested'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -2536,6 +2870,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form'
+                        id: '6e81867879624ab6b78d89a0e9798e6f'
+                        key: {
+                            name: 'x_2317378_aerofind_lost_claim'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                        }
+                    },
+                    {
                         table: 'item_option_new'
                         id: '6e88d5c0515c451b9522425dc51f3533'
                         key: {
@@ -2559,6 +2907,28 @@ declare global {
                         key: {
                             name: 'x_2317378_aerofind_release_request'
                             element: 'release_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '70219f93424b4c8a836e7715f36f2c44'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'work_notes'
+                            position: '5'
                         }
                     },
                     {
@@ -2780,6 +3150,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '78fa821663a94cb7980f1772266c56f2'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'item_name'
+                            position: '2'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '79290a4fdb214b24978b7b4385b9239d'
                         key: {
@@ -2822,6 +3214,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '7a8b0da7ab194227ac4e9fc51a787761'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'date_time_lost'
+                            position: '7'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '7b5bcb9d95674f5589dfbb73db851385'
                         key: {
@@ -2861,6 +3275,39 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_form_section'
+                        id: '7cb98646bd034489bdc556021521f351'
+                        key: {
+                            sys_ui_form: {
+                                id: '6e81867879624ab6b78d89a0e9798e6f'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '7cff9752121146dd8ababc02f6764c58'
                         key: {
@@ -2875,6 +3322,28 @@ declare global {
                             cat_item: 'f5681eb3fa1d4d3fa5123ea7a7d5f26e'
                             variable_set: 'NULL'
                             name: 'brand'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '7dca99d8a76e4e399ff686fc9650d5de'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'color'
+                            position: '5'
                         }
                     },
                     {
@@ -3208,6 +3677,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: '9196b31effbb460ab35f7a82a548da74'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'number'
+                            position: '1'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '91aab04300c94787a9223a4b6427a129'
                         key: {
@@ -3216,6 +3707,28 @@ declare global {
                             value: 'accessories'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: '93094dedfb4c4fb9b55543b7c56b83f6'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '6'
                         }
                     },
                     {
@@ -3536,6 +4049,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: 'a21b5e12a44b446580b7a78162df12b3'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'assigned_staff'
+                            position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: 'a2811e7d837013101ef4e160ceaad37f'
                         key: {
                             sys_ui_section: {
@@ -3584,6 +4119,28 @@ declare global {
                             value: 'terminal_1'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'a3d2075b13944d5bbada34f8132e47ac'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'passenger'
+                            position: '1'
                         }
                     },
                     {
@@ -3869,6 +4426,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'b2147203dc9d4fe4accc6898ed1f0cd6'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'flight_number'
+                            position: '11'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b2daffec1caa4012816e316431ed2b74'
                         key: {
@@ -3997,11 +4576,42 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: 'b7d330b0e4104832a8843ff90221420c'
+                        key: {
+                            name: 'x_2317378_aerofind_match_record'
+                            element: 'information_request'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'b91525967b034316bd9eac6cc593e8b2'
                         key: {
                             name: 'x_2317378_aerofind_release_request'
                             element: 'found_item'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'b9155ed54f1d47acb655b27c6cf92e61'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'additional_information'
+                            position: '15'
                         }
                     },
                     {
@@ -4223,6 +4833,14 @@ declare global {
                             name: 'x_2317378_aerofind_found_item'
                             element: 'found_location'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'c615b31d0eab4ec68e4a0b23236790ca'
+                        key: {
+                            name: 'x_2317378_aerofind_match_record'
+                            element: 'information_request'
                         }
                     },
                     {
@@ -4512,6 +5130,28 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_element'
+                        id: 'd58809f9ce494ec79628165f47058624'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.begin_split'
+                            position: '0'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'd5ae198ac7954b8386927c98937d66fb'
                         key: {
@@ -4537,6 +5177,28 @@ declare global {
                             name: 'x_2317378_aerofind_found_item'
                             element: 'date_time_found'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'd6f3e3c93bfa46b69d63152c29787acd'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: 'brand'
+                            position: '4'
                         }
                     },
                     {
@@ -4995,6 +5657,28 @@ declare global {
                     },
                     {
                         table: 'sys_ui_element'
+                        id: 'ea0568e0206c4b9d9e31a26c3ed01c2c'
+                        key: {
+                            sys_ui_section: {
+                                id: '595f4480b7de457bb145cecafa60664b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Claim details'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.end_split'
+                            position: '12'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
                         id: 'ea811e7d837013101ef4e160ceaad37b'
                         key: {
                             sys_ui_section: {
@@ -5329,6 +6013,28 @@ declare global {
                             name: 'x_2317378_aerofind_ai_log'
                             element: 'execution_date'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_element'
+                        id: 'f75531a5b8e34a238b97013de7dce111'
+                        key: {
+                            sys_ui_section: {
+                                id: '3e1a9e67c4e6406fa34c69b03d0ac42b'
+                                key: {
+                                    name: 'x_2317378_aerofind_lost_claim'
+                                    caption: 'Staff tracking'
+                                    view: {
+                                        id: 'Default view'
+                                        key: {
+                                            name: 'NULL'
+                                        }
+                                    }
+                                    sys_domain: 'global'
+                                }
+                            }
+                            element: '.split'
+                            position: '3'
                         }
                     },
                     {

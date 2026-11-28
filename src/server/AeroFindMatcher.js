@@ -224,7 +224,7 @@ AeroFindMatcher.prototype = {
         if (foundItemId) {
             match.addQuery('found_item', foundItemId);
         }
-        match.addQuery('review_status', 'pending');
+        match.addQuery('review_status', 'IN', 'pending,info_requested');
         match.setValue('review_status', 'invalidated');
         match.updateMultiple();
     },
