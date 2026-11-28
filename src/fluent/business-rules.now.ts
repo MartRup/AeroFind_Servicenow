@@ -129,7 +129,7 @@ BusinessRule({
     if (newStatus !== 'released' && newStatus !== 'archived') { return; }
     var mt = new GlideRecord('x_2317378_aerofind_match_record');
     mt.addQuery('found_item', current.getUniqueValue());
-    mt.addQuery('review_status', 'pending');
+    mt.addQuery('review_status', 'IN', 'pending,info_requested');
     mt.query();
     while (mt.next()) {
         mt.setValue('review_status', 'invalidated');

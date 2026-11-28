@@ -1,5 +1,5 @@
 import '@servicenow/sdk/global'
-import { List, default_view } from '@servicenow/sdk/core'
+import { Form, List, default_view } from '@servicenow/sdk/core'
 
 List({
     table: 'x_2317378_aerofind_match_record',
@@ -24,6 +24,57 @@ List({
         { element: 'category', position: 2 },
         { element: 'claim_status', position: 3 },
         { element: 'sys_updated_on', position: 4 },
+    ],
+})
+
+Form({
+    table: 'x_2317378_aerofind_lost_claim',
+    view: default_view,
+    sections: [
+        {
+            caption: 'Claim details',
+            content: [
+                {
+                    layout: 'two-column',
+                    leftElements: [
+                        { type: 'table_field', field: 'passenger' },
+                        { type: 'table_field', field: 'item_name' },
+                        { type: 'table_field', field: 'category' },
+                        { type: 'table_field', field: 'brand' },
+                        { type: 'table_field', field: 'color' },
+                    ],
+                    rightElements: [
+                        { type: 'table_field', field: 'date_time_lost' },
+                        { type: 'table_field', field: 'lost_location' },
+                        { type: 'table_field', field: 'terminal' },
+                        { type: 'table_field', field: 'gate_number' },
+                        { type: 'table_field', field: 'flight_number' },
+                    ],
+                },
+                {
+                    layout: 'one-column',
+                    elements: [
+                        { type: 'table_field', field: 'item_description' },
+                        { type: 'table_field', field: 'unique_features' },
+                        { type: 'table_field', field: 'additional_information' },
+                    ],
+                },
+            ],
+        },
+        {
+            caption: 'Staff tracking',
+            content: [{
+                layout: 'two-column',
+                leftElements: [
+                    { type: 'table_field', field: 'number' },
+                    { type: 'table_field', field: 'claim_status' },
+                ],
+                rightElements: [
+                    { type: 'table_field', field: 'assigned_staff' },
+                    { type: 'table_field', field: 'work_notes' },
+                ],
+            }],
+        },
     ],
 })
 

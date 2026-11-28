@@ -128,3 +128,78 @@ test('physical handoff needs approval, reservation, and recipient confirmation',
     assert.deepEqual(released.errors, []);
     assert.equal(released.values.released_by, 'staff');
 });
+
+function reviewFixture({ staff = true, itemStatus = 'available', matchWritable = true } = {}) {
+    const id = 'a'.repeat(32);
+    const rows = {
+        match_record: { id, found_item: 'item', lost_claim: 'claim', review_status: 'pending' },
+        found_item: { id: 'item', item_status: itemStatus },
+        lost_claim: { id: 'claim', claim_status: 'match_found' },
+    };
+    const service = new (serverScript('AeroFindMatchReview.js', {
+        Class: scriptClass,
+        gs: { hasRole: () => staff, getUserID: () => 'staff' },
+        GlideDateTime: function GlideDateTime() { this.getValue = () => '2026-11-27 05:00:00'; },
+        GlideRecordSecure: function GlideRecordSecure(table) {
+            const type = table.replace('x_2317378_aerofind_', '');
+            const data = rows[type];
+            const pending = {};
+            this.get = (id) => id === data.id;
+            this.getValue = (field) => pending[field] ?? data[field] ?? '';
+            this.setValue = (field, value) => { pending[field] = value; };
+            this.canWrite = () => type !== 'match_record' || matchWritable;
+            this.getElement = () => ({ canWrite: () => true });
+            this.update = () => { Object.assign(data, pending); return data.id; };
+        },
+    }).AeroFindMatchReview)();
+    return { review: (decision, message) => service.decide(id, decision, message), rows };
+}
+
+test('staff can request details and later accept the same match', () => {
+    const { review, rows } = reviewFixture();
+    assert.equal(review('info_requested', ' ').status, 400);
+    assert.equal(review('info_requested', ' Please describe the handle. ').status, 200);
+    assert.equal(rows.match_record.review_status, 'info_requested');
+    assert.equal(rows.match_record.information_request, 'Please describe the handle.');
+    assert.equal(rows.lost_claim.claim_status, 'match_found');
+    assert.equal(review('info_requested', 'Duplicate request').status, 409);
+    assert.equal(review('accepted').status, 200);
+    assert.equal(rows.match_record.reviewed_by, 'staff');
+    assert.equal(rows.lost_claim.claim_status, 'under_verification');
+    assert.equal(rows.found_item.item_status, 'under_review');
+    assert.equal(review('rejected').status, 409);
+});
+
+test('ineligible custody or missing staff permissions prevent a review update', () => {
+    for (const [setup, status] of [[{ staff: false }, 403], [{ matchWritable: false }, 403], [{ itemStatus: 'released' }, 409]]) {
+        const { review, rows } = reviewFixture(setup);
+        assert.equal(review('accepted').status, status);
+        assert.equal(rows.match_record.review_status, 'pending');
+    }
+});
+
+test('the workspace claims queue queries real claim fields and applies the open-claim filter', () => {
+    const ops = new (serverScript('AeroFindOperations.js', { Class: scriptClass }).AeroFindOperations)();
+    const data = { number: 'CLM0000010', item_name: 'Carry-on', passenger_name: 'Test passenger',
+        flight_number: 'AF404', date_time_lost: '2026-11-28 03:00:00', claim_status: 'submitted' };
+    const filters = [];
+    ops._contains = (_record, fields, q) => filters.push(['search', fields, q]);
+    ops._group = (table, field) => [{ key: 'submitted', label: table + '.' + field }];
+    ops._page = (table, params, filter, sort, descending, serialize) => {
+        assert.equal(table, 'lost_claim');
+        assert.equal(params.page, 2);
+        assert.equal(sort, 'date_time_lost');
+        assert.equal(descending, false);
+        filter({ addQuery: (...args) => filters.push(args) });
+        return { rows: [serialize(record(data))], total: 11, page: 2, size: 10 };
+    };
+
+    const response = ops.read({ view: 'claims', q: 'AF404', status: 'open', sort: 'oldest', page: 2 });
+    assert.equal(response.status, 200);
+    assert.equal(response.body.rows[0].number, 'CLM0000010');
+    assert.equal(response.body.rows[0].flight, 'AF404');
+    assert.equal(response.body.rows[0].statusKey, 'submitted');
+    assert.equal(response.body.statuses[0].label, 'lost_claim.claim_status');
+    assert.equal(filters[0][1].includes('flight_number'), true);
+    assert.deepEqual(filters[1], ['claim_status', 'NOT IN', 'completed,cancelled']);
+});
